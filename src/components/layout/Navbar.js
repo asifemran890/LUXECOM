@@ -4,8 +4,10 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ShoppingBag, Search, Menu, X, User } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/context/CartContext";
 
 const Navbar = () => {
+  const { cartCount, setIsCartOpen } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -53,11 +55,16 @@ const Navbar = () => {
           <button className="text-foreground/80 hover:text-primary transition-colors p-2">
             <User size={20} />
           </button>
-          <button className="relative text-foreground/80 hover:text-primary transition-colors p-2">
+          <button 
+            className="relative text-foreground/80 hover:text-primary transition-colors p-2"
+            onClick={() => setIsCartOpen(true)}
+          >
             <ShoppingBag size={20} />
-            <span className="absolute top-0 right-0 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full ring-2 ring-background">
-              2
-            </span>
+            {cartCount > 0 && (
+              <span className="absolute top-0 right-0 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full ring-2 ring-background">
+                {cartCount}
+              </span>
+            )}
           </button>
           
           {/* Mobile Menu Toggle */}

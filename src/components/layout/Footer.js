@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Facebook, Instagram, Twitter, Mail, ArrowRight } from "lucide-react";
+import { Globe, Camera, X, Mail, ArrowRight } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -14,7 +14,7 @@ const Footer = () => {
               Redefining luxury shopping with a curated selection of premium goods. Excellence in every detail.
             </p>
             <div className="flex space-x-4">
-              {[Facebook, Instagram, Twitter].map((Icon, i) => (
+              {[Globe, Camera, X].map((Icon, i) => (
                 <button key={i} className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
                   <Icon size={18} />
                 </button>
